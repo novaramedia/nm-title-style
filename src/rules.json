@@ -1,0 +1,22 @@
+{
+  "name": "nm-title-style",
+  "basis": "AP",
+  "summary": "Capitalise the first and last word and every principal word. Lowercase articles, and conjunctions and prepositions of three letters or fewer. Capitalise the first word after a colon or at the start of a new sentence.",
+  "lowercase": {
+    "articles": ["a", "an", "the"],
+    "conjunctions": ["and", "as", "but", "for", "if", "nor", "or", "so", "yet"],
+    "prepositions": ["at", "by", "in", "of", "off", "on", "per", "to", "up", "v", "via", "vs"]
+  },
+  "options": {
+    "capitaliseAfterColon": true,
+    "capitaliseAfterSentenceEnd": true,
+    "capitaliseAfterDash": false,
+    "capitaliseHyphenatedParts": true
+  },
+  "limits": [
+    "Small words are matched by spelling, not by grammar. A word on the lowercase list that is acting as an adverb or part of a phrasal verb (Blow Up, Turn On, Homes In) is lowercased, where AP would capitalise it.",
+    "'to' is always lowercase unless first or last. AP sources disagree on whether 'to' in an infinitive is capitalised.",
+    "Capitals typed inside a word are kept (ICC, iPhone), so a mistyped capital is kept too.",
+    "A headline typed entirely in capitals is recased, which loses its acronyms."
+  ]
+}
