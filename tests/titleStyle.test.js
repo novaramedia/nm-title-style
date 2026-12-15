@@ -104,6 +104,29 @@ test('capitalises each part of a hyphenated word, except small words inside it',
   ]);
 });
 
+test('a dotted abbreviation is capitalised throughout and does not end a sentence', () => {
+  cases([
+    ['the U.S. and the U.K. are at odds', 'The U.S. and the U.K. Are at Odds'],
+    ['the u.s. and the u.k. are at odds', 'The U.S. and the U.K. Are at Odds'],
+    ['THE U.S. IS AT WAR', 'The U.S. Is at War'],
+    ['what e.p. thompson got right', 'What E.P. Thompson Got Right'],
+    ['who runs the u.s.? the rich', 'Who Runs the U.S.? The Rich'],
+    ['inside the u.s.: a report', 'Inside the U.S.: A Report'],
+    ['polls close at 10 p.m. on thursday', 'Polls Close at 10 p.m. on Thursday'],
+  ]);
+});
+
+test('capitalises each word joined by a dash or slash, under the normal rules for small words', () => {
+  cases([
+    ['israel–palestine: a history', 'Israel–Palestine: A History'],
+    ['the US–UK trade deal', 'The US–UK Trade Deal'],
+    ['tories lose—and labour wins', 'Tories Lose—and Labour Wins'],
+    ['pay and/or conditions', 'Pay and/or Conditions'],
+    ['the writer/director of a far-right/far-left satire', 'The Writer/Director of a Far-Right/Far-Left Satire'],
+    ['one year on from 9/11', 'One Year on From 9/11'],
+  ]);
+});
+
 test('leaves capitals the writer typed inside a word: acronyms, names, brands', () => {
   cases([
     ['ICC judge loses access to funds in UK due to US sanctions', 'ICC Judge Loses Access to Funds in UK Due to US Sanctions'],

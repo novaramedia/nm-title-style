@@ -1,4 +1,4 @@
-/*! nm-title-style 0.1.0 | Novara Media | built from src/index.js, do not edit */
+/*! nm-title-style 0.1.1 | Novara Media | built from src/index.js, do not edit */
 (function (root) {
 'use strict';
 // nm-title-style: Novara Media headline capitalisation.
@@ -41,6 +41,12 @@ const LOWER = /\p{Ll}/u;
 // leading punctuation, the word itself, trailing punctuation
 const WORD_PARTS = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su;
 const DASHES = new Set(['-', '–', '—']);
+// Initials with full stops between them: U.S, E.P (the last stop is trailing punctuation)
+const DOTTED = /^\p{L}(\.\p{L})+$/u;
+// Dotted, but never capitals
+const DOTTED_LOWERCASE = new Set(['a.m', 'p.m', 'e.g', 'i.e']);
+// Joins two words that each follow the normal rules: Israel–Palestine, and/or
+const JOINERS = /([–—/])/;
 
 function defaultLowercase() {
   const { articles, conjunctions, prepositions } = RULES.lowercase;
@@ -60,21 +66,34 @@ function isTypedAcronym(part) {
 function styleWord(word, mustCapitalise, small, hyphenatedParts) {
   const [, lead, core, trail] = WORD_PARTS.exec(word);
   if (!LETTER.test(core)) return word;
+  if (DOTTED.test(core)) {
+    const lower = core.toLowerCase();
+    return lead + (DOTTED_LOWERCASE.has(lower) ? lower : core.toUpperCase()) + trail;
+  }
 
+  const styled = core
+    .split(JOINERS)
+    .map((piece) => (JOINERS.test(piece) ? piece : stylePiece(piece, mustCapitalise, small, hyphenatedParts)));
+
+  return lead + styled.join('') + trail;
+}
+
+// One word, or several joined by hyphens
+function stylePiece(piece, mustCapitalise, small, hyphenatedParts) {
   const isSmall = (part) => small.has(part.toLowerCase()) && !isTypedAcronym(part);
-  const parts = hyphenatedParts ? core.split('-') : [core];
+  const parts = hyphenatedParts ? piece.split('-') : [piece];
 
-  const styled = parts.map((part, index) => {
-    if (!part) return part;
-    if (parts.length === 1) {
-      return isSmall(part) && !mustCapitalise ? part.toLowerCase() : capitalise(part);
-    }
-    // Hyphenated: outer parts are capitalised, small words inside are not
-    const inner = index > 0 && index < parts.length - 1;
-    return inner && isSmall(part) ? part.toLowerCase() : capitalise(part);
-  });
-
-  return lead + styled.join('-') + trail;
+  return parts
+    .map((part, index) => {
+      if (!part) return part;
+      if (parts.length === 1) {
+        return isSmall(part) && !mustCapitalise ? part.toLowerCase() : capitalise(part);
+      }
+      // Hyphenated: outer parts are capitalised, small words inside are not
+      const inner = index > 0 && index < parts.length - 1;
+      return inner && isSmall(part) ? part.toLowerCase() : capitalise(part);
+    })
+    .join('-');
 }
 
 /**
@@ -107,9 +126,11 @@ function titleStyle(input, options = {}) {
   const closes = (word) => {
     const [, , core, trail] = WORD_PARTS.exec(word);
     if (ABBREVIATIONS.has(core.toLowerCase())) return false;
+    // The full stop straight after U.S belongs to the abbreviation
+    const after = DOTTED.test(core) ? trail.replace(/^\./, '') : trail;
     return (
-      (settings.capitaliseAfterColon && trail.includes(':')) ||
-      (settings.capitaliseAfterSentenceEnd && /[.?!]/.test(trail))
+      (settings.capitaliseAfterColon && after.includes(':')) ||
+      (settings.capitaliseAfterSentenceEnd && /[.?!]/.test(after))
     );
   };
 
@@ -143,5 +164,5 @@ function check(input, options) {
   return { ok: corrected === String(input ?? ''), corrected };
 }
 
-root.NMTitleStyle = { titleStyle: titleStyle, check: check, RULES: RULES, version: '0.1.0' };
+root.NMTitleStyle = { titleStyle: titleStyle, check: check, RULES: RULES, version: '0.1.1' };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

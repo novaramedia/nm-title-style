@@ -1,6 +1,6 @@
 {
   "name": "nm-title-style",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Novara Media headline capitalisation. Starts as AP title case; the rules are data, so house style can move away from AP deliberately.",
   "type": "module",
   "main": "src/index.js",
