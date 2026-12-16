@@ -25,6 +25,8 @@ check('The Art Of Writing Well');
 4. Capitalise each part of a hyphenated word, except small words inside it: `Far-Right`, `State-of-the-Art`.
 5. Keep capitals the writer typed inside a word: `ICC`, `iPhone`, `McDonald’s`.
 6. A dash does not start a new sentence: `Riding High – but Not for Long`.
+7. Style each word joined by a dash or slash: `Israel–Palestine`, `and/or`.
+8. Capitalise dotted abbreviations, which do not end a sentence: `The U.S. and the U.K.`
 
 Verbs and pronouns are capitalised however short they are (`Is`, `Be`, `It`), because they are not on the lowercase list.
 
